@@ -1,4 +1,4 @@
-1.8.0
+1.7.2
 =====
 
 * (improvement) Index object normalizers via `TagIndexFromStaticMethodPass` of `21torr/bundle-helpers`. An explicitly set `normalized_type` tag attribute or `#[AsTaggedItem]` index must match `getNormalizedType()`.
