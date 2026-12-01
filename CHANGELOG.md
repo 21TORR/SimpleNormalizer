@@ -3,6 +3,7 @@
 
 * (feature) Normalize `BackedEnum` to their value by default.
 * (bug) Fix Symfony 8.1 deprecation of `default_index_method` in tagged locators.
+* (improvement) Require PHP 8.5
 
 
 1.6.0
