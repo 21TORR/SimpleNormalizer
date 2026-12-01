@@ -6,6 +6,7 @@ use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Extension\ExtensionInterface;
 use Symfony\Component\HttpKernel\Bundle\Bundle;
 use Torr\BundleHelpers\Bundle\BundleExtension;
+use Torr\SimpleNormalizer\DependencyInjection\ObjectNormalizerIndexPass;
 use Torr\SimpleNormalizer\Normalizer\SimpleObjectNormalizerInterface;
 
 final class SimpleNormalizerBundle extends Bundle
@@ -24,7 +25,9 @@ final class SimpleNormalizerBundle extends Bundle
 	public function build (ContainerBuilder $container) : void
 	{
 		$container->registerForAutoconfiguration(SimpleObjectNormalizerInterface::class)
-			->addTag("torr.normalizer.simple-object-normalizer");
+			->addTag(ObjectNormalizerIndexPass::TAG);
+
+		$container->addCompilerPass(new ObjectNormalizerIndexPass());
 	}
 
 	/**
