@@ -8,7 +8,6 @@ services:
         exclude:
             - ../src/Exception/*
             - ../src/SimpleNormalizerBundle.php
-            - ../src/DependencyInjection/*
 
     Torr\SimpleNormalizer\Normalizer\SimpleNormalizer:
         $objectNormalizers: !tagged_locator {tag: 'torr.normalizer.simple-object-normalizer', index_by: 'normalized_type'}

@@ -1,3 +1,10 @@
+1.8.0
+=====
+
+* (improvement) Index object normalizers via `TagIndexFromStaticMethodPass` of `21torr/bundle-helpers`. An explicitly set `normalized_type` tag attribute or `#[AsTaggedItem]` index must match `getNormalizedType()`.
+* (improvement) Require `21torr/bundle-helpers` 2.4+ and Symfony 8.1+.
+
+
 1.7.1
 =====
 
