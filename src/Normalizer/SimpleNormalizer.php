@@ -27,6 +27,8 @@ use Torr\SimpleNormalizer\Normalizer\Validator\ValidJsonVerifier;
  */
 class SimpleNormalizer
 {
+	public const string DI_TAG = "torr.normalizer.simple-object-normalizer";
+	public const string DI_INDEX_ATTRIBUTE = "normalized_type";
 	private readonly ?ClassMetadataFactory $doctrineMetadata;
 	private const int DEFAULT_MAX_DEPTH = 128;
 
