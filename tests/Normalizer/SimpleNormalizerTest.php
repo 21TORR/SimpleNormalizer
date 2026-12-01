@@ -12,7 +12,7 @@ use Tests\Torr\SimpleNormalizer\Fixture\DummyVO;
 use Tests\Torr\SimpleNormalizer\Fixture\DummyVONormalizer;
 use Torr\SimpleNormalizer\Exception\IncompleteNormalizationException;
 use Torr\SimpleNormalizer\Exception\InvalidMaxDepthException;
-use Torr\SimpleNormalizer\Exception\UnsupportedTypeException;
+use Torr\SimpleNormalizer\Exception\MaxDepthExceededException;
 use Torr\SimpleNormalizer\Normalizer\SimpleNormalizer;
 use Torr\SimpleNormalizer\Normalizer\Validator\ValidJsonVerifier;
 
@@ -322,7 +322,7 @@ final class SimpleNormalizerTest extends TestCase
 			maxDepth: 2,
 		);
 
-		$this->expectException(UnsupportedTypeException::class);
+		$this->expectException(MaxDepthExceededException::class);
 		$this->expectExceptionMessage("Maximum normalization depth of 2 exceeded");
 
 		$normalizer->normalize([
