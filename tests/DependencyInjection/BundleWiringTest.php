@@ -37,7 +37,7 @@ final class BundleWiringTest extends TestCase
 				new ServiceLocatorArgument(
 					new TaggedIteratorArgument(
 						"torr.normalizer.simple-object-normalizer",
-						defaultIndexMethod: "getNormalizedType",
+						indexAttribute: "normalized_type",
 						needsIndexes: true,
 					),
 				),
