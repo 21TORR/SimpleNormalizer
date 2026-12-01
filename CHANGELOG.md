@@ -1,3 +1,9 @@
+1.7.1
+=====
+
+* (improvement) Throw dedicated `MaxDepthExceededException` when exceeding the max normalization depth.
+
+
 1.7.0
 =====
 

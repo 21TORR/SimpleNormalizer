@@ -9,6 +9,7 @@ use Symfony\Component\DependencyInjection\ServiceLocator;
 use Torr\SimpleNormalizer\Exception\Context\InvalidContextTypeException;
 use Torr\SimpleNormalizer\Exception\Context\MissingContextException;
 use Torr\SimpleNormalizer\Exception\InvalidMaxDepthException;
+use Torr\SimpleNormalizer\Exception\MaxDepthExceededException;
 use Torr\SimpleNormalizer\Exception\NormalizationFailedException;
 use Torr\SimpleNormalizer\Exception\ObjectTypeNotSupportedException;
 use Torr\SimpleNormalizer\Exception\UnsupportedTypeException;
@@ -118,7 +119,7 @@ class SimpleNormalizer
 			$extendedStack = [...$stack, get_debug_type($value)];
 			$normalizationStack = self::prepareStack($extendedStack);
 
-			throw new UnsupportedTypeException(
+			throw new MaxDepthExceededException(
 				message: \sprintf(
 					"Maximum normalization depth of %d exceeded when normalizing type %s in stack %s",
 					$this->maxDepth,
