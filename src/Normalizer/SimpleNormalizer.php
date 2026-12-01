@@ -147,6 +147,12 @@ class SimpleNormalizer
 					return $value;
 				}
 
+				// Backed enums normalize to their value, unless a custom normalizer is registered for them
+				if ($value instanceof \BackedEnum && !$this->objectNormalizers->has($value::class))
+				{
+					return $value->value;
+				}
+
 				try
 				{
 					$className = $this->normalizeClassName($value::class);

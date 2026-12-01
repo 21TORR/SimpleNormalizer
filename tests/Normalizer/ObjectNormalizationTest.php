@@ -6,6 +6,8 @@ use PHPUnit\Framework\TestCase;
 use Symfony\Component\DependencyInjection\Exception\ServiceNotFoundException;
 use Symfony\Component\DependencyInjection\ServiceLocator;
 use Tests\Torr\SimpleNormalizer\Fixture\DummyVO;
+use Tests\Torr\SimpleNormalizer\Fixture\ExampleBackedEnum;
+use Tests\Torr\SimpleNormalizer\Fixture\ExampleEnum;
 use Torr\SimpleNormalizer\Context\ContextBag;
 use Torr\SimpleNormalizer\Exception\NormalizationFailedException;
 use Torr\SimpleNormalizer\Exception\ObjectTypeNotSupportedException;
@@ -59,6 +61,52 @@ final class ObjectNormalizationTest extends TestCase
 			$object,
 			$normalizer->normalize($object),
 		);
+	}
+
+	/**
+	 *
+	 */
+	public function testBackedEnumNormalizesToValue () : void
+	{
+		$normalizer = $this->createNormalizer();
+
+		self::assertSame("test", $normalizer->normalize(ExampleBackedEnum::Test));
+		self::assertSame(["a" => "test"], $normalizer->normalize(["a" => ExampleBackedEnum::Test]));
+	}
+
+	/**
+	 *
+	 */
+	public function testBackedEnumUsesCustomNormalizerIfRegistered () : void
+	{
+		$enumNormalizer = new class() implements SimpleObjectNormalizerInterface {
+			public function normalize (object $value, array $context, SimpleNormalizer $normalizer) : mixed
+			{
+				\assert($value instanceof ExampleBackedEnum);
+
+				return "custom-" . $value->value;
+			}
+
+			public static function getNormalizedType () : string
+			{
+				return ExampleBackedEnum::class;
+			}
+		};
+
+		$normalizer = $this->createNormalizer($enumNormalizer);
+
+		self::assertSame("custom-test", $normalizer->normalize(ExampleBackedEnum::Test));
+	}
+
+	/**
+	 *
+	 */
+	public function testUnitEnumIsUnsupported () : void
+	{
+		$normalizer = $this->createNormalizer();
+
+		$this->expectException(ObjectTypeNotSupportedException::class);
+		$normalizer->normalize(ExampleEnum::Test);
 	}
 
 	/**
